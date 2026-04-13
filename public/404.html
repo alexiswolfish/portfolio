@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Portfolio</title>
+    <script>
+      // GitHub Pages SPA redirect — stash the path and redirect to index.html
+      // so React Router can take over.
+      var path = window.location.pathname.replace('/portfolio', '') || '/'
+      sessionStorage.setItem('spa-redirect', path + window.location.search)
+      window.location.replace('/portfolio/')
+    </script>
+  </head>
+  <body></body>
+</html>
