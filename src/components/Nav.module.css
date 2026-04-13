@@ -1,0 +1,39 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-text-decoration);
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.links a {
+  text-decoration: none;
+  color: var(--color-text-decoration);
+  font-size: 0.9rem;
+  transition: color 0.5s ease;
+}
+
+.links a:hover,
+.links a.active {
+  color: var(--color-text-default);
+}

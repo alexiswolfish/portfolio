@@ -1,0 +1,43 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Color palette — default values, overridden per-route by PaletteProvider */
+  --color-background:      #ffffff;
+  --color-text-primary:    #111314;
+  --color-text-accent:     #0055cc;
+  --color-text-decoration: #888888;
+  --color-text-default:    #111314;
+
+  /* Non-palette tokens */
+  --font-body: system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', monospace;
+  --nav-height: 56px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text-default);
+  line-height: 1.6;
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  transition: color 0.5s ease;
+}
