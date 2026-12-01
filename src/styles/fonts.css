@@ -1,0 +1,15 @@
+/* ── Font variables ────────────────────────────────────────────────────────
+   Font families + shared size tokens. Type classes in typography.css
+   consume these — never redeclare a family or size there.
+──────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --font-display: 'Lohengrin', serif;
+  --font-ui:      'Unitext', sans-serif;
+  --font-body:    system-ui, -apple-system, sans-serif;
+  --font-serif:   Charter, 'Noto Serif', Georgia, Cambria, 'Times New Roman', serif;
+  --font-mono:    ui-monospace, 'Cascadia Code', monospace;
+
+  --fontSize-small:  14px;
+  --fontSize-medium: 14px;
+}

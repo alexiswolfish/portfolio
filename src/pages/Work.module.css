@@ -1,0 +1,23 @@
+.main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--padding-roomy);
+  text-align: center;
+}
+
+.list {
+  list-style: none;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item {
+  display: inline-block;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: color 0.5s ease;
+}
+
+.item:hover { color: var(--color-text-accent); }

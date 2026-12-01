@@ -1,0 +1,12 @@
+.article {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--padding-roomy);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: var(--padding-tight);
+  color: var(--color-text-decoration);
+  text-decoration: none;
+}

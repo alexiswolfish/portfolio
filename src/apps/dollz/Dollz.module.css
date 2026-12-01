@@ -1,0 +1,46 @@
+/* Dollz — horizontal-scroll outfit gallery. Opts out of palette +
+   typography system. Mono date label uses local tokens. */
+
+.app {
+  --dz-bg:          #fff;
+  --dz-fg:          #111;
+  --dz-gap:         64px;
+  --dz-image-h:     60vh;
+  --dz-font:        ui-monospace, 'Cascadia Code', monospace;
+
+  min-height: 100vh;
+  background: var(--dz-bg);
+  color: var(--dz-fg);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.track {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--dz-gap);
+  padding: 0 var(--dz-gap);
+  height: 100vh;
+}
+
+.look {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 24px;
+}
+
+.image {
+  height: var(--dz-image-h);
+  width: auto;
+  display: block;
+  user-select: none;
+}
+
+.date {
+  font-family: var(--dz-font);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}

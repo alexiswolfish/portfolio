@@ -75,10 +75,17 @@ export const palettes = {
 // ---------------------------------------------------------------------------
 
 export const routePalettes = {
-  '/':       'home',
-  '/photos': 'home',   // placeholder — replace when photos palette is defined
-  '/blog':   'default',
-  '/about':  'about',
+  '/':             'default',
+  '/about':        'about',
+  '/work':         'default',
+  '/code':         'default',
+  '/blog':         'default',
+  '/scent':        'default',
+  '/holy-places':  'default',
+  '/dollz':        'default',
+  '/photos':       'home',
+  '/fonts':        'home',
+  '/old':          'home',
 }
 
 // ---------------------------------------------------------------------------

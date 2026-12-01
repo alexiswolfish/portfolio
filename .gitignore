@@ -12,3 +12,6 @@ dist/
 # editor
 .DS_Store
 *.local
+
+# media hosted on R2 — not tracked in git
+public/images/dollz/

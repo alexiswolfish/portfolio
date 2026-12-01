@@ -1,0 +1,9 @@
+/* ── Breakpoint variables ──────────────────────────────────────────────────
+   Native @media cannot interpolate CSS variables, so these are the human
+   source of truth. Mirror these values in @media (max-width: …) queries.
+──────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --breakpoint-tablet: 1024px;
+  --breakpoint-mobile: 640px;
+}

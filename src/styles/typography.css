@@ -1,0 +1,170 @@
+/* ── Typography system ────────────────────────────────────────────────────────
+   Global type classes — all font styles live here, not in component CSS.
+   Convention: .type-{name}
+   These classes handle font geometry only (family, size, weight, line-height,
+   letter-spacing, text-transform). Color is a component/palette concern.
+   To add a new style: add a class here, reference it by string in JSX.
+
+   All values in px — pixel-perfect to Figma mocks.
+   Font sizes snap at breakpoints (no clamp, no vw, no em).
+──────────────────────────────────────────────────────────────────────────── */
+
+/* ── Display ─────────────────────────────────────────────────────────── */
+
+/* Blackletter display heading (Lohengrin) — hero name, always two lines */
+.type-heroGothic {
+  font-family: var(--font-display);
+  font-weight: normal;
+  font-size: 250px;
+  line-height: 200px;   /* from Figma: leading-[200px] at text-[250px] */
+}
+
+@media (max-width: 1024px) {
+  .type-heroGothic {
+    font-size: 140px;
+    line-height: 112px;   /* 0.8 ratio */
+  }
+}
+
+@media (max-width: 640px) {
+  .type-heroGothic {
+    font-size: 72px;
+    line-height: 59px;   /* Figma mobile: leading-[57px] at text-[64px] ≈ 0.82 ratio */
+  }
+}
+
+/* ── UI / Navigation ─────────────────────────────────────────────────── */
+
+/* All-caps UI text (Unitext Semibold) — nav links, buttons, taglines.
+   Fixed px sizes that snap at breakpoints, never fluid. */
+.type-caps {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 32px;   /* desktop — matches Figma */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+  .type-caps { font-size: 20px; }
+}
+
+@media (max-width: 640px) {
+  .type-caps { font-size: 16px; }
+}
+
+/* Small labels, captions — Unitext Semibold, fixed small */
+.type-label {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Large editorial body serif — bio, feature copy. Maiola Bold when loaded. */
+.type-body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: bold;
+  font-size: 40px;
+  line-height: 50px;
+}
+
+/* Small mono caption — photo captions, metadata */
+.type-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* Small editorial navigation and footer. */
+.type-editorial {
+  font-family: Menlo, Consolas, 'Liberation Mono', monospace;
+  font-weight: normal;
+  font-size: var(--fontSize-small);
+  line-height: 22px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.type-brutalist {
+  font-family: Menlo, Consolas, 'Liberation Mono', monospace;
+  font-weight: 700;
+  font-size: var(--fontSize-medium);
+  line-height: 22px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Code / mini-app type ──────────────────────────────────────────────
+   Shared by the standalone text-adventure + similar studies. Mono at a
+   single small size; .code--caps is the uppercase button variant. */
+
+.code--body {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.code--caps {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Blog ──────────────────────────────────────────────────────────────
+   Namespaced blog type classes. Headers + quote share the serif display
+   face; body is the same serif at reading size; caption + caps are mono.
+   Applied as plain strings in JSX, e.g. className="blog--hero". */
+
+.blog--hero {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  line-height: 56px;
+}
+
+.blog--h1 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.blog--h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.blog--h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.blog--quote {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.blog--body {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.blog--caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  opacity: 0.8;
+}
+
+.blog--caps {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: uppercase;
+}

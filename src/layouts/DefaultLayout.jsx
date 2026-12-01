@@ -2,19 +2,19 @@ import styles from './DefaultLayout.module.css'
 
 export default function DefaultLayout({ children, frontmatter = {} }) {
   return (
-    <article className={styles.article}>
+    <article className={`blog--body ${styles.article}`}>
       <header className={styles.header}>
-        <h1>{frontmatter.title}</h1>
+        {frontmatter.title && (
+          <h1 className="blog--hero">{frontmatter.title}</h1>
+        )}
         {frontmatter.date && (
-          <time className={styles.date}>{frontmatter.date}</time>
+          <time className={`blog--caption ${styles.meta}`}>{frontmatter.date}</time>
         )}
         {frontmatter.description && (
-          <p className={styles.description}>{frontmatter.description}</p>
+          <p className={`blog--caption ${styles.description}`}>{frontmatter.description}</p>
         )}
       </header>
-      <div className={styles.content}>
-        {children}
-      </div>
+      <div className={styles.content}>{children}</div>
     </article>
   )
 }

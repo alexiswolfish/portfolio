@@ -1,0 +1,12 @@
+/* ── Spacing variables ─────────────────────────────────────────────────────
+   Semantic padding + gap tokens. Name for the property and UI role, never
+   a vague size label. Add a new token only when a layout needs a value
+   that isn't already represented here.
+──────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --padding-roomy:   40px;
+  --padding-tight:   20px;
+  --gap-navigation:  32px;
+  --nav-height:      56px;
+}

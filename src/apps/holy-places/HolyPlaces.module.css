@@ -1,0 +1,30 @@
+/* Holy Places — standalone. Opts out of the palette + typography system.
+   Type comes from .code--body / .code--caps in typography.css. */
+
+.app {
+  min-height: 100vh;
+  background: #fff;
+  color: #111;
+  display: grid;
+  place-items: center;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+.button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.button:hover {
+  opacity: 0.6;
+}

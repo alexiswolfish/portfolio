@@ -1,21 +1,40 @@
+/* ── Global stylesheet ─────────────────────────────────────────────────────
+   Single entry point. Imports every variable file + the typography classes,
+   then declares @font-face + base element styles. main.jsx imports only
+   this file.
+──────────────────────────────────────────────────────────────────────── */
+
+@import './colors.css';
+@import './fonts.css';
+@import './spacing.css';
+@import './breakpoints.css';
+@import './typography.css';
+
+@font-face {
+  font-family: 'Lohengrin';
+  src: url('../fonts/Lohengrin-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Unitext';
+  src: url('../fonts/Unitext-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-:root {
-  /* Color palette — default values, overridden per-route by PaletteProvider */
-  --color-background:      #ffffff;
-  --color-text-primary:    #111314;
-  --color-text-accent:     #0055cc;
-  --color-text-decoration: #888888;
-  --color-text-default:    #111314;
-
-  /* Non-palette tokens */
-  --font-body: system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', monospace;
-  --nav-height: 56px;
+:where(article, figure, footer, header, main, nav, p, section) {
+  margin: 0;
+  padding: 0;
 }
 
 html {
@@ -26,7 +45,7 @@ body {
   font-family: var(--font-body);
   background-color: var(--color-background);
   color: var(--color-text-default);
-  line-height: 1.6;
+  line-height: 26px;
   transition:
     background-color 0.5s ease,
     color 0.5s ease;

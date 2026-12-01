@@ -1,0 +1,18 @@
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--padding-roomy);
+}
+
+.list {
+  list-style: none;
+  margin-top: var(--padding-roomy);
+}
+
+.item {
+  display: block;
+  padding: var(--padding-tight) 0;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-text-decoration);
+}

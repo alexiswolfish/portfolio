@@ -1,15 +1,146 @@
+.page {
+  --content-start: 160px;
+  --image-offset-x: 96px;
+  --image-offset-y: -90px;
+  --image-width: 440px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--padding-roomy);
+  background: #ffffff;
+  color: #111111;
+}
+
+.header,
+.main,
+.footer {
+  width: 100%;
+  max-width: 1440px;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.nav {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--padding-roomy);
+  text-align: left;
+}
+
+.navLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .main {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 6rem 2rem;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: flex-start;
+  padding: var(--content-start) 0 var(--padding-roomy);
+  overflow-y: auto;
 }
 
-.main h1 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
+.composition {
+  position: relative;
+  width: 320px;
+  max-width: 100%;
 }
 
-.main p {
-  font-size: 1.15rem;
-  color: var(--color-text-decoration);
+.imageStage {
+  --mouse-x: 0;
+  --mouse-y: 0;
+  position: absolute;
+  top: var(--image-offset-y);
+  left: var(--image-offset-x);
+  z-index: 0;
+  width: var(--image-width);
+  transform: translate(
+    calc(var(--mouse-x) * 32px),
+    calc(var(--mouse-y) * -28px)
+  );
+  transition: transform 120ms ease-out;
+  cursor: crosshair;
+  margin: 0;
+}
+
+.hansel {
+  width: 100%;
+  user-select: none;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  width: 280px;
+  text-transform: uppercase;
+}
+
+.copy p + p {
+  margin-top: var(--padding-tight);
+}
+
+.footer {
+  flex: none;
+  padding: 0;
+  text-align: left;
+}
+
+@media (max-width: 1024px) {
+  .page {
+    --content-start: 140px;
+    --image-offset-x: 80px;
+    --image-offset-y: -76px;
+    --image-width: 384px;
+  }
+
+  .main {
+    padding: var(--content-start) 0 var(--padding-roomy);
+  }
+
+  .composition {
+    width: 288px;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .page {
+    --content-start: 128px;
+    --image-offset-x: 24px;
+    --image-offset-y: -68px;
+    --image-width: 300px;
+  }
+
+  .nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--padding-tight) var(--padding-roomy);
+  }
+
+  .main {
+    padding: var(--content-start) 0 var(--padding-tight);
+  }
+
+  .copy {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageStage {
+    transition: none;
+  }
+
 }

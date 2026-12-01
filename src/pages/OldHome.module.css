@@ -1,0 +1,139 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Desktop / tablet nav ────────────────────────────────────────── */
+
+.nav {
+  display: flex;
+  gap: clamp(1.5rem, 7vw, 4rem);
+  justify-content: flex-end;
+  padding: 1.25rem 2.25rem;
+}
+
+.navLink {
+  color: var(--color-text-accent);
+}
+
+.navLink:hover {
+  color: var(--color-text-primary);
+}
+
+/* ── Hamburger button (mobile only) ─────────────────────────────── */
+
+.hamburger {
+  display: none;
+  position: absolute;
+  top: 1.25rem;
+  right: 2.25rem;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text-accent);
+  transition: background 0.3s ease;
+}
+
+/* ── Full-screen overlay ─────────────────────────────────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 2.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.overlayOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 1.5rem;
+  right: 2.25rem;
+  background: transparent;
+  border: none;
+  color: var(--color-text-accent);
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 0;
+}
+
+.overlayNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-navigation);
+}
+
+.overlayLink {
+  /* override type-caps mobile size — full-screen menu warrants larger text */
+  font-size: 2rem;
+  color: var(--color-text-accent);
+  text-decoration: none;
+}
+
+.overlayLink:hover {
+  color: var(--color-text-primary);
+}
+
+/* ── Main ────────────────────────────────────────────────────────── */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 2.25rem 2rem;
+}
+
+.tagline {
+  color: var(--color-text-accent);
+  display: none;
+  margin-bottom: var(--padding-tight);
+}
+
+.name {
+  color: var(--color-text-primary);
+}
+
+/* ── Tablet ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .tagline {
+    display: block;
+  }
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .nav {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .main {
+    padding: 0 1.875rem 2.5rem;
+  }
+}

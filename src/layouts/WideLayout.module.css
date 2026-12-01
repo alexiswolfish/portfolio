@@ -11,7 +11,7 @@
 
 .header h1 {
   font-size: 2.5rem;
-  line-height: 1.15;
+  line-height: 46px;
   margin-bottom: 0.5rem;
 }
 
@@ -22,7 +22,7 @@
 
 .content {
   font-size: 1.05rem;
-  line-height: 1.8;
+  line-height: 30px;
 }
 
 .content p {

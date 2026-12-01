@@ -1,0 +1,84 @@
+.page {
+  padding: 3rem 2.25rem 5rem;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-text-decoration);
+}
+
+.title {
+  color: var(--color-text-primary);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  padding-bottom: 0.25rem;
+}
+
+.select {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--color-text-decoration);
+  color: var(--color-text-default);
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.5s ease, color 0.5s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='currentColor'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+}
+
+.select:hover {
+  border-color: var(--color-text-default);
+}
+
+.button {
+  background: transparent;
+  border: 1px solid var(--color-text-accent);
+  color: var(--color-text-accent);
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  transition: color 0.5s ease, border-color 0.5s ease;
+}
+
+.button:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+/* ── Specimens ───────────────────────────────────────────────────── */
+
+.specimens {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.specimen {
+  border-top: 1px solid var(--color-text-decoration);
+  padding: 2rem 0 3rem;
+}
+
+.specLabel {
+  color: var(--color-text-decoration);
+  margin-bottom: 2rem;
+}
+
+.specimenPrimary {
+  color: var(--color-text-primary);
+}
+
+.specimenAccent {
+  color: var(--color-text-accent);
+}

@@ -1,0 +1,69 @@
+.page {
+  position: relative;
+  padding: 0 80px;
+  min-height: 100dvh;
+}
+
+/* Nav — top-right, sits on top of the name */
+.nav {
+  display: flex;
+  gap: 2.25rem;
+  justify-content: flex-end;
+  padding: 20px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.navLink {
+  color: var(--color-text-accent);
+}
+
+/* Name — large display text, bleeds from left edge, sits behind photo */
+.name {
+  color: var(--color-text-primary);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Content — 12-column grid, photo left (5 cols), bio right (5 cols), 1-col gap */
+.content {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  padding-top: 200px; /* photo starts mid-name for the layered effect */
+  position: relative;
+  z-index: 1;
+  padding-bottom: 80px;
+}
+
+/* Photo — cols 1–5 */
+.photoCol {
+  grid-column: 1 / 6;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 557 / 743;
+  object-fit: cover;
+  display: block;
+}
+
+.caption {
+  margin-top: 1rem;
+  color: var(--color-text-accent);
+  max-width: 280px;
+}
+
+/* Bio — cols 7–11, aligned to bottom of photo */
+.bioCol {
+  grid-column: 7 / 12;
+  align-self: end;
+  padding-bottom: 2rem;
+}
+
+.bio p + p {
+  margin-top: 1.5rem;
+}

@@ -1,0 +1,13 @@
+/* ── Color variables ───────────────────────────────────────────────────────
+   The 5 semantic color roles used across the app.
+   Default values below are overridden per-route by PaletteProvider.
+   Edit palette definitions in palettes.js — NEVER hard-code hex elsewhere.
+──────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --color-background:      #ffffff;
+  --color-text-primary:    #111314;
+  --color-text-accent:     #0055cc;
+  --color-text-decoration: #888888;
+  --color-text-default:    #111314;
+}
