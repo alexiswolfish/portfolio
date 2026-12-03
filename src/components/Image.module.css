@@ -1,4 +1,13 @@
-/* Image — blur-up loader. Placeholder sits behind, full fades in on load. */
+/* Image — fade-in on load. Two modes share a transition timing. */
+
+.intrinsic {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.intrinsic[data-loaded="true"] {
+  opacity: 1;
+}
 
 .wrap {
   position: relative;
@@ -18,7 +27,7 @@
 
 .placeholder {
   filter: blur(16px);
-  transform: scale(1.05);     /* mask blur edges */
+  transform: scale(1.05);
   transition: opacity 0.6s ease;
 }
 

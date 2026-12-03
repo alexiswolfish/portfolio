@@ -2,30 +2,51 @@ import { useState } from 'react'
 import styles from './Image.module.css'
 
 /**
- * Image — portfolio-wide image loader with blur-up placeholder.
+ * Image — portfolio-wide image loader.
+ *
+ * Two render modes, chosen automatically:
+ *
+ * 1. Intrinsic (default): renders a bare <img> that fades in on load.
+ *    The image's natural dimensions drive layout. Use when the caller
+ *    controls sizing via CSS (e.g. Dollz: height 60vh, width auto).
+ *
+ * 2. Reserved: if `aspectRatio` or `placeholder` is provided, wraps the
+ *    image in a container that reserves layout space and optionally
+ *    shows a blurred placeholder behind until the full image loads.
+ *    Use for galleries where layout shift matters.
  *
  * Props:
- *   src          full-resolution image URL (required)
- *   alt          accessible description (required; '' for decorative)
- *   placeholder  tiny image / data URI shown + blurred until `src` loads
- *   aspectRatio  CSS aspect-ratio (number or string) to reserve layout space
- *   sizes        passthrough for <img sizes> when we add srcset
- *   className    extra class on the outer wrapper
- *
- * Open question (see implementation discussion): where does `placeholder`
- * come from? Build-time LQIP generation, blurhash/thumbhash, dominant
- * color, or separate small file. Leaving pluggable for now.
+ *   src          full image URL (required)
+ *   alt          '' for decorative
+ *   placeholder  small image / data URI shown + blurred until src loads
+ *   aspectRatio  number or CSS string (e.g. 1.5 or '3 / 2')
+ *   className    applied to the outer element in both modes
  */
 export default function Image({
   src,
   alt = '',
   placeholder,
   aspectRatio,
-  sizes,
   className = '',
   ...rest
 }) {
   const [loaded, setLoaded] = useState(false)
+  const reserved = Boolean(aspectRatio || placeholder)
+
+  if (!reserved) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        data-loaded={loaded}
+        className={`${styles.intrinsic} ${className}`}
+        {...rest}
+      />
+    )
+  }
 
   return (
     <div
@@ -46,7 +67,6 @@ export default function Image({
         alt={alt}
         loading="lazy"
         decoding="async"
-        sizes={sizes}
         onLoad={() => setLoaded(true)}
         className={styles.full}
         {...rest}
